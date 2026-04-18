@@ -1,0 +1,46 @@
+services:
+  ml-trainer:
+    build:
+      context: .
+      dockerfile: ml/Dockerfile
+    volumes:
+      - ml_artifacts:/app/ml/artifacts
+      - ml_reports:/app/ml/reports
+    restart: "no"
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      APP_ENV: production
+      JWT_SECRET_KEY: super-secret-key
+      JWT_ALGORITHM: HS256
+      JWT_EXPIRE_MINUTES: 120
+      DUMMY_USERNAME: admin
+      DUMMY_PASSWORD: admin123
+      DATA_FILE: ../data/sales_data.csv
+      MODEL_FILE: ../ml/artifacts/sales_status_model.joblib
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+    ports:
+      - "8000:8000"
+    depends_on:
+      ml-trainer:
+        condition: service_completed_successfully
+    volumes:
+      - ml_artifacts:/app/ml/artifacts
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:8000
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  ml_artifacts:
+  ml_reports:

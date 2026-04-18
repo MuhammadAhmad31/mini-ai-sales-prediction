@@ -1,0 +1,10 @@
+{
+  "name": "ml",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "train": ".venv/bin/python train_model.py",
+    "lint": ".venv/bin/python -m compileall ."
+  }
+}
+

@@ -1,0 +1,10 @@
+{
+  "name": "backend",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": ".venv/bin/python -m uvicorn app.main:app --reload --port 8000",
+    "lint": ".venv/bin/python -m compileall app"
+  }
+}
+

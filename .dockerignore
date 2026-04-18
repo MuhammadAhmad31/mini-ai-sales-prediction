@@ -1,0 +1,10 @@
+node_modules
+.turbo
+.git
+.gitignore
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.venv
+**/venv
+frontend/dist
